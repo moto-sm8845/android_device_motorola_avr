@@ -3,20 +3,24 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/motorola/rtwo
+DEVICE_PATH := device/motorola/avr
 
-# Inherit from motorola sm8550-common
-include device/motorola/sm8550-common/BoardConfigCommon.mk
+# Inherit from motorola sm8845-common
+include device/motorola/sm8845-common/BoardConfigCommon.mk
 
 # Bootloader
-TARGET_BOOTLOADER_BOARD_NAME := rtwo
+TARGET_BOOTLOADER_BOARD_NAME := avr
 
 # Display
-TARGET_SCREEN_DENSITY := 400
+TARGET_SCREEN_DENSITY := 520
 
 # Kernel
-TARGET_KERNEL_CONFIG += \
-	vendor/ext_config/moto-kalama-rtwo.config
+TARGET_KERNEL_BAZEL_FLAGS += --//vendor/motorola/sm8845:moto_product=avr
+TARGET_KERNEL_BAZEL_FLAGS += --//vendor/motorola/sm8845:avr_touchscreen=true
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(filter-out qca_cld3_peach_v2.ko qbt_handler.ko,$(BOARD_VENDOR_KERNEL_MODULES_LOAD)) \
+    qca_cld3_wcn7750.ko \
+    goodix_fod_mmi.ko \
+    anc_fps_mmi.ko
 
 # Partitions
 ifneq ($(WITH_GMS),true)
@@ -24,23 +28,27 @@ BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 3318226944
 BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 873680896
 BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE := 916299776
 endif
-BOARD_MOT_DP_GROUP_SIZE := 9936306176 # ( BOARD_SUPER_PARTITION_SIZE - 4MB )
-BOARD_SUPER_PARTITION_SIZE := 9940500480
+BOARD_MOT_DP_GROUP_SIZE := 21470642176 # ( BOARD_SUPER_PARTITION_SIZE - 4MB )
+BOARD_SUPER_PARTITION_SIZE := 21474836480
 
 # Properties
 TARGET_PRODUCT_PROP += $(DEVICE_PATH)/product.prop
+TARGET_SYSTEM_EXT_PROP += $(DEVICE_PATH)/system_ext.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
 # Recovery
 TARGET_RECOVERY_UI_MARGIN_HEIGHT := 90
 
+# SELinux
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+
 # Security
-BOOT_SECURITY_PATCH := 2026-07-01
+BOOT_SECURITY_PATCH := 2026-10-01
 VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
 
 # Verified Boot
-BOARD_AVB_ROLLBACK_INDEX := 37
+BOARD_AVB_ROLLBACK_INDEX := 5
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(BOARD_AVB_ROLLBACK_INDEX)
 
 # inherit from the proprietary version
-include vendor/motorola/rtwo/BoardConfigVendor.mk
+include vendor/motorola/avr/BoardConfigVendor.mk
