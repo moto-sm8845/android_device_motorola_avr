@@ -1,14 +1,16 @@
 # Audio
 persist.vendor.audio.speaker.stereo=true
 vendor.audio.hac_on=false
-vendor.audio.max.dr=7.2,7.0
+vendor.audio.max.dr=6.9,7.3
 vendor.audio.max.temp=60.0
-vendor.audio.min.dr=5.8,5.6
+vendor.audio.min.dr=5.1,5.3
 vendor.audio.min.temp=20.0
 
+# Bluetooth
+persist.vendor.qcom.bluetooth.soc=wcn7750
+vendor.qcom.bluetooth.soc=wcn7750
+
 # Camera
-persist.vendor.camera.physical.num=4
+persist.vendor.camera.physical.num=3
 ro.camera.enableCamera1MaxZsl=1
 
-# Fingerprint
-ro.hardware.fingerprint=goodix
