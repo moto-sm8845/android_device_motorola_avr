@@ -160,5 +160,5 @@
     <item name="cpu.suspend">6.5</item>
     <item name="cpu.idle">7.32</item>
     <item name="cpu.active">6.9</item>
-    <item name="battery.capacity">4600</item>
+    <item name="battery.capacity">7100</item>
 </device>

@@ -29,9 +29,9 @@ from extract_utils.tools import (
 )
 
 namespace_imports = [
-    'device/motorola/sm8550-common',
-    'vendor/motorola/sm8550-common',
-    'hardware/qcom-caf/sm8550',
+    'device/motorola/sm8845-common',
+    'vendor/motorola/sm8845-common',
+    'hardware/qcom-caf/sm8850',
     'hardware/qcom-caf/wlan',
     'hardware/motorola',
     'vendor/qcom/opensource/commonsys-intf/display',
@@ -45,17 +45,15 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
-    'vendor/lib64/libgf_hal.so': blob_fixup()
-        .replace_needed('vendor.goodix.hardware.biometrics.fingerprint@2.1_vendor.so', 'vendor.goodix.hardware.biometrics.fingerprint@2.1.so'),
-    'vendor/lib64/libmot_chi_desktop_helper.so': blob_fixup()
-        .add_needed('libgui_buffer_shim_vendor.so'),
-    'vendor/lib64/nfc_nci.nqx.default.hw.so': blob_fixup()
-    .add_needed('libbase_shim.so'),
-    (
-        'vendor/bin/hw/vendor.qti.camera.provider-service_64',
-        'vendor/lib64/camx.provider-impl.so',
-    ): blob_fixup()
-        .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so')
+    # Built against the older camera AIDL generations (offlinecamera V2, which
+    # reexports camera.device-V2, and allocator V1); the in-tree camx/gralloc
+    # stack builds camera.device-V3 and allocator-V2, and both audio/camera
+    # graphs must not carry two versions of the same aidl_interface.
+    'vendor/lib64/vendor.qti.hardware.camera.offlinecamera-service-impl.so': blob_fixup()
+        .replace_needed('vendor.qti.hardware.camera.offlinecamera-V2-ndk.so', 'vendor.qti.hardware.camera.offlinecamera-V3-ndk.so')
+        .remove_needed('android.hardware.graphics.allocator-V1-ndk.so'),
+    'vendor/lib64/camera/components/com.qti.node.dewarp.so': blob_fixup()
+        .remove_needed('android.hardware.graphics.allocator-V1-ndk.so'),
 }  # fmt: skip
 
 extract_fns: extract_fns_user_type = {
@@ -63,7 +61,7 @@ extract_fns: extract_fns_user_type = {
 }
 
 module = ExtractUtilsModule(
-    'rtwo',
+    'avr',
     'motorola',
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,
@@ -75,7 +73,7 @@ module = ExtractUtilsModule(
 
 if __name__ == '__main__':
     utils = ExtractUtils.device_with_common(
-        module, 'sm8550-common', module.vendor
+        module, 'sm8845-common', module.vendor
     )
     utils.run()
 
