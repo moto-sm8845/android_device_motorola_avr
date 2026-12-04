@@ -28,16 +28,15 @@ TARGET_MERGE_DTBOS_WILDCARD := alor-avr*
 
 # Partitions
 # The boot, dtbo, init_boot, recovery and vendor_boot sizes come from
-# sm8845-common and match the device's GPT. TODO(avr): the super/DP layout is
-# still vantage's - the avr dump ships no super image (or GPT) - so the three
-# sizes below are unverified.
+# sm8845-common and match the device's GPT. The super partition is 20 GiB on
+# avr, where vantage's is 29 GiB, so override the sizes taken from vantage.
 ifneq ($(WITH_GMS),true)
 BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 3318226944
 BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 873680896
 BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE := 916299776
 endif
-BOARD_MOT_DP_GROUP_SIZE := 31134318592 # ( BOARD_SUPER_PARTITION_SIZE - 4MB )
-BOARD_SUPER_PARTITION_SIZE := 31138512896
+BOARD_MOT_DP_GROUP_SIZE := 21470642176 # ( BOARD_SUPER_PARTITION_SIZE - 4MB )
+BOARD_SUPER_PARTITION_SIZE := 21474836480
 
 # Properties
 TARGET_PRODUCT_PROP += $(DEVICE_PATH)/product.prop
