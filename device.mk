@@ -81,8 +81,11 @@ ODM_MANIFEST_NE_FILES := \
     device/motorola/sm8845-common/vintf/manifest_ss.xml
 
 # Wi-Fi
+# avr's own stock ini pair, taken verbatim from the dump, instead of the
+# vantage-derived base ini sm8845-common ships.
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/wifi/WCNSS_cfg_moto_overlay.ini:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/peach_v2/WCNSS_cfg_moto_overlay.ini
+    $(LOCAL_PATH)/configs/wifi/WCNSS_cfg_moto_overlay.ini:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/peach_v2/WCNSS_cfg_moto_overlay.ini \
+    $(LOCAL_PATH)/configs/wifi/WCNSS_qcom_cfg.ini:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/peach_v2/WCNSS_qcom_cfg.ini
 
 PRODUCT_PACKAGES += \
     firmware_WCNSS_cfg_moto_overlay.ini_symlink_avr \
