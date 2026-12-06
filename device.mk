@@ -80,5 +80,13 @@ ODM_MANIFEST_NE_FILES := \
     $(LOCAL_PATH)/vintf/manifest_n.xml \
     device/motorola/sm8845-common/vintf/manifest_ss.xml
 
+# Wi-Fi
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/wifi/WCNSS_cfg_moto_overlay.ini:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/peach_v2/WCNSS_cfg_moto_overlay.ini
+
+PRODUCT_PACKAGES += \
+    firmware_WCNSS_cfg_moto_overlay.ini_symlink_avr \
+    firmware_wlan_mac.bin_symlink_avr
+
 # Inherit from vendor blobs
 $(call inherit-product, vendor/motorola/avr/avr-vendor.mk)
