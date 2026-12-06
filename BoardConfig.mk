@@ -15,6 +15,8 @@ TARGET_BOOTLOADER_BOARD_NAME := avr
 TARGET_SCREEN_DENSITY := 520
 
 # Kernel
+# avr's stock image loads the WCN7750 wifi module, not peach_v2's PCIe one.
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(filter-out qca_cld3_peach_v2.ko,$(BOARD_VENDOR_KERNEL_MODULES_LOAD)) qca_cld3_wcn7750.ko
 TARGET_KERNEL_CONFIG += \
 	vendor/ext_config/moto-canoe-avr.config
 

@@ -10,21 +10,25 @@ soong_namespace {
     ],
 }
 
-// Stock avr keeps the Wi-Fi configs in vendor/etc/wifi/wcn7750 and the driver
-// symlinks under firmware/wlan/qca_cld/wcn7750. This build loads
-// qca_cld3_peach_v2.ko (CONFIG_MULTI_IF_NAME="peach_v2"), so the driver looks
-// under peach_v2; only the persist MAC, which is provisioned as wcn7750 on the
-// device, keeps its stock path.
+// avr loads qca_cld3_wcn7750.ko (IPCI/ICNSS, not peach_v2's PCIe), so the driver
+// resolves both inis and the MAC under firmware/wlan/qca_cld/wcn7750/.
 install_symlink {
     name: "firmware_WCNSS_cfg_moto_overlay.ini_symlink_avr",
     vendor: true,
-    installed_location: "firmware/wlan/qca_cld/peach_v2/WCNSS_cfg_moto_overlay.ini",
-    symlink_target: "/vendor/etc/wifi/peach_v2/WCNSS_cfg_moto_overlay.ini",
+    installed_location: "firmware/wlan/qca_cld/wcn7750/WCNSS_cfg_moto_overlay.ini",
+    symlink_target: "/vendor/etc/wifi/wcn7750/WCNSS_cfg_moto_overlay.ini",
+}
+
+install_symlink {
+    name: "firmware_WCNSS_qcom_cfg.ini_symlink_avr",
+    vendor: true,
+    installed_location: "firmware/wlan/qca_cld/wcn7750/WCNSS_qcom_cfg.ini",
+    symlink_target: "/vendor/etc/wifi/wcn7750/WCNSS_qcom_cfg.ini",
 }
 
 install_symlink {
     name: "firmware_wlan_mac.bin_symlink_avr",
     vendor: true,
-    installed_location: "firmware/wlan/qca_cld/peach_v2/wlan_mac.bin",
+    installed_location: "firmware/wlan/qca_cld/wcn7750/wlan_mac.bin",
     symlink_target: "/mnt/vendor/persist/wcn7750/wlan_mac.bin",
 }
