@@ -351,7 +351,6 @@ vendor/bin/hw/android.hardware.nfc2-service.nxp
 vendor/etc/init/init.avr.nfc.rc
 vendor/etc/init/init.nxpvnd.nfc.rc
 vendor/etc/init/nfc2-service-nxp.rc
-vendor/lib64/android.hardware.nfc-V2-ndk.so
 vendor/lib64/libnfc_vendor_extn.so
 vendor/lib64/nfc_nci_nxp_snxxx_v2.so
 vendor/lib64/vendor.nxp.nxpnfc_aidl-V1-ndk.so
