@@ -19,9 +19,9 @@ Values read out of the stock dump - screen density, physical camera count, the
 speaker protection profile, the NXP NFC stack, the AVB rollback index, and the
 panel/thermal/sensor blob sets - are not provisional.
 
-## Missing firmware
+## Firmware images
 
-The retail package for XT2611-3 only carries `bootloader.img` and `radio.img`,
-so `BTFM.bin`, `dspso.bin` and `logo.bin` (shipped in `bluetooth.img`, `dsp.img`
-and `logo.img`) are not extracted. A build from this tree will be without the
-Bluetooth firmware until those partition images are available.
+Firmware partition images are not extracted or shipped for avr or vantage.
+The bootloader and radio images stay on their own partitions and are not part
+of the build. Do not flash images taken from an older stock dump: anti-rollback
+protection can reject them and leave the phone unable to boot.
