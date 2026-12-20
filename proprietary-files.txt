@@ -353,7 +353,6 @@ vendor/etc/init/init.nxpvnd.nfc.rc
 vendor/etc/init/nfc2-service-nxp.rc
 vendor/lib64/libnfc_vendor_extn.so
 vendor/lib64/nfc_nci_nxp_snxxx_v2.so
-vendor/lib64/vendor.nxp.nxpnfc_aidl-V1-ndk.so
 system/system/lib64/libnfc_vendor_extn-nxp.so:system/lib64/libnfc_vendor_extn-nxp.so
 
 # Sensors
