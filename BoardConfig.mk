@@ -15,6 +15,10 @@ TARGET_BOOTLOADER_BOARD_NAME := avr
 TARGET_SCREEN_DENSITY := 520
 
 # Kernel
+# avr's stock touchscreen modules enable MMI force-enable gestures and follow
+# swipe responsiveness with a high report rate; keep the shared kernel build on
+# vantage's stock baseline unless this flag is set.
+TARGET_KERNEL_BAZEL_FLAGS += --//vendor/motorola/sm8845:avr_touchscreen=true
 # avr's stock image loads the WCN7750 wifi module, not peach_v2's PCIe one.
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(filter-out qca_cld3_peach_v2.ko,$(BOARD_VENDOR_KERNEL_MODULES_LOAD)) qca_cld3_wcn7750.ko
 
