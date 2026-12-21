@@ -52,7 +52,12 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('android.hardware.graphics.allocator-V1-ndk.so'),
     'vendor/lib64/camera/components/com.qti.node.dewarp.so': blob_fixup()
         .remove_needed('android.hardware.graphics.allocator-V1-ndk.so'),
+    'vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so': blob_fixup()
+        .remove_needed('android.hardware.graphics.allocator-V1-ndk.so'),
+    'vendor/etc/init/vendor.qti.camera.provider-service_64.rc': blob_fixup()
+        .regex_replace(r'    writepid /dev/cpuset/camera-daemon/tasks\n', ''),
 }  # fmt: skip
+
 
 module = ExtractUtilsModule(
     'avr',

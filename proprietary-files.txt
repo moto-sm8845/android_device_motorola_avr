@@ -1,5 +1,5 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from signature (17 A171WWM-ST7 0d84a8).
+## are from avr (17 A171WWM-ST7 0d84a8).
 ## variant: RETEU (XT2611-3)
 
 # ACDB Data
@@ -304,9 +304,6 @@ vendor/etc/dolby_vision.cfg
 vendor/bin/hw/android.hardware.biometrics.face-service.face-isv
 vendor/etc/init/android.hardware.biometrics.face-service.face.rc
 vendor/etc/vintf/manifest/face-default_4.xml
-vendor/lib64/android.hardware.biometrics.common-V4-ndk.so;MODULE_SUFFIX=_vendor
-vendor/lib64/android.hardware.biometrics.face-V4-ndk.so;MODULE_SUFFIX=_vendor
-vendor/lib64/android.hardware.keymaster-V4-ndk.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libFaceUnlock.so
 
 # Fingerprint
@@ -326,15 +323,15 @@ system_ext/etc/permissions/com.android.hotwordenrollment.common.util.xml
 system_ext/framework/com.android.hotwordenrollment.common.util.jar
 
 # MotCamera5
-system/system/app/MotoSignatureApp/MotoSignatureApp.apk:system/app/MotoSignatureApp/MotoSignatureApp.apk;PRESIGNED
-system/system/etc/permissions/com.motorola.motosignature.xml:system/etc/permissions/com.motorola.motosignature.xml
-system/system/etc/permissions/moto-core_services.xml:system/etc/permissions/moto-core_services.xml
-system/system/etc/permissions/moto-settings.xml:system/etc/permissions/moto-settings.xml
-system/system/framework/com.motorola.motosignature.jar:system/framework/com.motorola.motosignature.jar
-system/system/framework/moto-core_services.jar:system/framework/moto-core_services.jar
-system/system/framework/moto-settings.jar:system/framework/moto-settings.jar
+system/app/MotoSignatureApp/MotoSignatureApp.apk;PRESIGNED
+system/etc/permissions/com.motorola.motosignature.xml
+system/etc/permissions/moto-core_services.xml
+system/etc/permissions/moto-settings.xml
+system/framework/com.motorola.motosignature.jar
+system/framework/moto-core_services.jar
+system/framework/moto-settings.jar
 system_ext/bin/motsettings
-system_ext/priv-app/MotorolaSettingsProvider/MotorolaSettingsProvider.apk;PRESIGNED
+system_ext/priv-app/MotorolaSettingsProvider/MotorolaSettingsProvider.apk
 
 # Moto Permissions
 product/etc/permissions/com.motorola.moto-uirefresh.xml
@@ -353,7 +350,8 @@ vendor/etc/init/init.nxpvnd.nfc.rc
 vendor/etc/init/nfc2-service-nxp.rc
 vendor/lib64/libnfc_vendor_extn.so
 vendor/lib64/nfc_nci_nxp_snxxx_v2.so
-system/system/lib64/libnfc_vendor_extn-nxp.so:system/lib64/libnfc_vendor_extn-nxp.so
+system/lib64/libnfc_vendor_extn-nxp.so
+
 
 # Sensors
 vendor/bin/mot_vsync_psd

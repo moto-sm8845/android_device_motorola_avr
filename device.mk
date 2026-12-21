@@ -7,9 +7,6 @@
 TARGET_SCREEN_HEIGHT := 3168
 TARGET_SCREEN_WIDTH := 1440
 
-# Screen
-TARGET_SCREEN_DENSITY := 520
-
 # AAPT
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := 520dpi
@@ -40,9 +37,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     init.mmi.overlay.rc
 
-# LiveDisplay
-$(call soong_config_set_bool,livedisplay_sysfs,enable_af,true)
-
 # NFC
 PRODUCT_PACKAGES += \
     com.android.nfc_extras \
@@ -67,17 +61,21 @@ $(call soong_config_set,lineage_powershare,powershare_path,/sys/class/power_supp
 PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
 
 # VINTF
+DEVICE_MANIFEST_FILE += \
+    $(LOCAL_PATH)/vintf/manifest_nxp_nfc.xml
+
 ODM_MANIFEST_SKUS += dn dne n ne
 ODM_MANIFEST_DN_FILES := \
     $(LOCAL_PATH)/vintf/manifest_dn.xml
 ODM_MANIFEST_DNE_FILES := \
-    $(LOCAL_PATH)/vintf/manifest_dn.xml
+    $(LOCAL_PATH)/vintf/manifest_dne.xml
 ODM_MANIFEST_N_FILES := \
     $(LOCAL_PATH)/vintf/manifest_n.xml \
     device/motorola/sm8845-common/vintf/manifest_ss.xml
 ODM_MANIFEST_NE_FILES := \
-    $(LOCAL_PATH)/vintf/manifest_n.xml \
+    $(LOCAL_PATH)/vintf/manifest_ne.xml \
     device/motorola/sm8845-common/vintf/manifest_ss.xml
+
 
 # Wi-Fi
 # avr's own stock ini pair, verbatim from the dump, in its stock wcn7750 dir.

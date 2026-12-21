@@ -286,7 +286,7 @@
 
     <!-- The properties of a UDFPS sensor in pixels, in the order listed below: -->
     <integer-array name="config_udfps_sensor_props">
-        <item>611</item> <!-- sensorLocationX -->
+        <item>720</item> <!-- sensorLocationX -->
         <item>2066</item> <!-- sensorLocationY -->
         <item>91</item> <!-- sensorRadius -->
     </integer-array>
