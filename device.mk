@@ -62,7 +62,7 @@ PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
 
 # VINTF
 DEVICE_MANIFEST_FILE += \
-    $(LOCAL_PATH)/vintf/manifest_nxp_nfc.xml
+    device/motorola/avr/vintf/manifest_nxp_nfc.xml
 
 ODM_MANIFEST_SKUS += dn dne n ne
 ODM_MANIFEST_DN_FILES := \
