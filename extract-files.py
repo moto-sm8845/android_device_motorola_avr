@@ -75,6 +75,23 @@ blob_fixups: blob_fixups_user_type = {
     # ro.vendor.touch.tsa_name. Rename the soname to match.
     'vendor/lib64/libgdix_tsa_avr.so': blob_fixup()
         .fix_soname(),
+    # Stock camera blobs were built against Android 16's libtinyxml2
+    # (sizeof(XMLDocument) == 776); Android 17's libtinyxml2 11.0 grew
+    # XMLDocument to 880 bytes and overflows their heap/stack allocations.
+    (
+        'vendor/lib64/camera/components/com.qti.node.fd.so',
+        'vendor/lib64/hw/camera.qcom.core.so',
+        'vendor/lib64/libcamxdumpinforecorder.so',
+    ): blob_fixup()
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'),
+    (
+        'vendor/etc/libnfc-nci-nxp.conf',
+        'vendor/etc/libnfc-nci.conf',
+        'vendor/etc/libnfc-nxp-SN220E.conf',
+        'vendor/etc/libnfc-nxp-SN220T.conf',
+        'vendor/etc/libnfc-nxp.conf',
+    ): blob_fixup()
+        .regex_replace('NFC_DEBUG_ENABLED=1', 'NFC_DEBUG_ENABLED=0'),
 }  # fmt: skip
 
 
