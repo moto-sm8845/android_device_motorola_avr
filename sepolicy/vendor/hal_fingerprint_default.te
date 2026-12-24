@@ -1,0 +1,14 @@
+# Allow Goodix and JIIOV optical fingerprint HALs to control LHBM/FOD HBM
+# through Motorola's IDisplayPanel AIDL service.
+hal_client_domain(hal_fingerprint_default, hal_motorola_display_panel)
+
+# Calibration and sensor state under /mnt/vendor/persist/{goodix,jiiov,fps}.
+allow hal_fingerprint_default mnt_vendor_file:dir search;
+allow hal_fingerprint_default vendor_persist_fps_file:dir create_dir_perms;
+allow hal_fingerprint_default vendor_persist_fps_file:file create_file_perms;
+
+# Panel backlight brightness readout for optical calibration/exposure.
+r_dir_file(hal_fingerprint_default, sysfs_leds)
+
+# JIIOV HAL socket created by init (/dev/socket/fpsensor_socket).
+allow hal_fingerprint_default vendor_fpsensor_socket:sock_file rw_file_perms;

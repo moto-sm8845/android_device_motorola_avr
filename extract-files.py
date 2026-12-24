@@ -56,6 +56,19 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('android.hardware.graphics.allocator-V1-ndk.so'),
     'vendor/etc/init/vendor.qti.camera.provider-service_64.rc': blob_fixup()
         .regex_replace(r'    writepid /dev/cpuset/camera-daemon/tasks\n', ''),
+    # Built against biometrics.fingerprint-V3 / biometrics.common-V3 and ships
+    # its own CancellationSignal; the unused common.util DT_NEEDED pulls in
+    # biometrics.common-V4-ndk and trips Soong's duplicate AIDL version check.
+    'vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-goodixservice': blob_fixup()
+        .remove_needed('android.hardware.biometrics.common.util.so'),
+    # Calls ion_close without declaring libion.so in DT_NEEDED.
+    'vendor/lib64/hw/anc.hal.so': blob_fixup()
+        .add_needed('libion.so'),
+    # The stock blob carries a versioned soname that does not match its file
+    # name, and libgdix_tsc.so dlopens it by the name built from
+    # ro.vendor.touch.tsa_name. Rename the soname to match.
+    'vendor/lib64/libgdix_tsa_avr.so': blob_fixup()
+        .fix_soname(),
 }  # fmt: skip
 
 

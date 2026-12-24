@@ -20,8 +20,14 @@ TARGET_SCREEN_DENSITY := 520
 # vantage's stock baseline unless this flag is set.
 TARGET_KERNEL_BAZEL_FLAGS += --//vendor/motorola/sm8845:moto_product=avr
 TARGET_KERNEL_BAZEL_FLAGS += --//vendor/motorola/sm8845:avr_touchscreen=true
-# avr's stock image loads the WCN7750 wifi module, not peach_v2's PCIe one.
-BOARD_VENDOR_KERNEL_MODULES_LOAD := $(filter-out qca_cld3_peach_v2.ko,$(BOARD_VENDOR_KERNEL_MODULES_LOAD)) qca_cld3_wcn7750.ko
+# avr's stock image loads the WCN7750 wifi module (not peach_v2's PCIe one) and
+# ships Goodix + JIIOV optical fingerprint modules (not vantage's ultrasonic
+# qbt_handler). Both optical modules remain blocklisted in modules.vendor_blocklist
+# so init.oem.fingerprint2.sh probes and insmods only the fitted sensor.
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(filter-out qca_cld3_peach_v2.ko qbt_handler.ko,$(BOARD_VENDOR_KERNEL_MODULES_LOAD)) \
+    qca_cld3_wcn7750.ko \
+    goodix_fod_mmi.ko \
+    anc_fps_mmi.ko
 
 # DTB / DTBO
 # The canoe_perf kernel build carries the avr and vantage device trees both, so
@@ -51,6 +57,9 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 # Recovery
 # TODO(avr): provisional - inherited from vantage, unverified for avr.
 TARGET_RECOVERY_UI_MARGIN_HEIGHT := 90
+
+# SELinux
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
 # Security
 BOOT_SECURITY_PATCH := 2026-10-01
