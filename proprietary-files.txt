@@ -366,6 +366,9 @@ vendor/bin/mot_vsync_psd
 vendor/lib64/panel_als_comp_filter_avr.so
 
 # Sensor - configs
+vendor/etc/sensors/als_comp_config.xml
+vendor/etc/sensors/als_comp_tf_avr_small_dc0.config
+vendor/etc/sensors/als_comp_tf_avr_small_dc1.config
 vendor/etc/sensors/config/glsx.json
 vendor/etc/sensors/config/icm4x6xx_0.json
 vendor/etc/sensors/config/json.lst
@@ -420,8 +423,12 @@ vendor/etc/sensors/config/sns_tilt.json
 vendor/etc/sensors/config/sns_tilt_to_wake.json
 vendor/etc/sensors/config/sns_transport_ppe.json
 vendor/etc/sensors/config/stk6a2x_0.json
+vendor/etc/sensors/sns_reg_config
 
 # Thermal engine - configs
+vendor/etc/te/dsp
+vendor/etc/te/mdm
+vendor/etc/te/vsensors
 vendor/etc/thermal-engine-avr-aifastc.conf
 vendor/etc/thermal-engine-avr-camera.conf
 vendor/etc/thermal-engine-avr-fastc.conf
@@ -433,6 +440,7 @@ vendor/etc/thermal-engine-avr-mini.conf
 vendor/etc/thermal-engine-avr-perf.conf
 vendor/etc/thermal-engine-avr-wl.conf
 vendor/etc/thermal-engine-avr.conf
+vendor/etc/thermal-engine.conf
 
 # Touch processing
 # goodix_brl_thp.ko only pushes raw frames to /dev/thp; every input_report_abs
