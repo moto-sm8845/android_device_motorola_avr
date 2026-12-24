@@ -54,8 +54,14 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('android.hardware.graphics.allocator-V1-ndk.so'),
     'vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so': blob_fixup()
         .remove_needed('android.hardware.graphics.allocator-V1-ndk.so'),
+    # The service blob is patched to link offlinecamera-V3-ndk above, so the
+    # VINTF fragment must declare V3 instead of the stock V2.
+    'vendor/etc/vintf/manifest/vendor.qti.camera.offlinecamera-impl.xml': blob_fixup()
+        .regex_replace(r'<version>2</version>', '<version>3</version>'),
+    # The provider does not ship the postprocess library or its manifest.
     'vendor/etc/init/vendor.qti.camera.provider-service_64.rc': blob_fixup()
-        .regex_replace(r'    writepid /dev/cpuset/camera-daemon/tasks\n', ''),
+        .regex_replace(r'    writepid /dev/cpuset/camera-daemon/tasks\n', '')
+        .regex_replace(r'\n[ \t]*interface aidl com\.motorola\.hardware\.camera\.postprocess\.IPostProcService/default', ''),
     # Built against biometrics.fingerprint-V3 / biometrics.common-V3 and ships
     # its own CancellationSignal; the unused common.util DT_NEEDED pulls in
     # biometrics.common-V4-ndk and trips Soong's duplicate AIDL version check.
