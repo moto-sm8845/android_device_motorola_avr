@@ -1,0 +1,5 @@
+# init.oem.fingerprint2.sh runs via #!/vendor/bin/sh and tracks last boot slot
+# under /data/vendor/fps/last_boot_slot.
+allow vendor_init_fingerprint vendor_shell_exec:file rx_file_perms;
+allow vendor_init_fingerprint fingerprint_vendor_data_file:dir rw_dir_perms;
+allow vendor_init_fingerprint fingerprint_vendor_data_file:file create_file_perms;

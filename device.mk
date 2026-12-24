@@ -38,7 +38,9 @@ $(call add-product-dex-preopt-module-config,MotoSignatureApp,disable)
 
 # Init
 PRODUCT_PACKAGES += \
-    init.mmi.overlay.rc
+    init.mmi.overlay.rc \
+    init.recovery.avr.rc \
+    ueventd.avr.rc
 
 # NFC
 PRODUCT_PACKAGES += \
@@ -65,6 +67,7 @@ PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
 
 # VINTF
 DEVICE_MANIFEST_FILE += \
+    device/motorola/avr/vintf/manifest_fingerprint.xml \
     device/motorola/avr/vintf/manifest_nxp_nfc.xml
 
 ODM_MANIFEST_SKUS += dn dne n ne

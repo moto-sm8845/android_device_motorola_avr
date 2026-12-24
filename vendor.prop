@@ -14,3 +14,8 @@ vendor.qcom.bluetooth.soc=wcn7750
 persist.vendor.camera.physical.num=3
 ro.camera.enableCamera1MaxZsl=1
 
+# Touch
+# libgdix_tsc.so builds the TSA library name from this property, so it has to
+# match the blob we ship (libgdix_tsa_avr.so).
+ro.vendor.touch.tsa_name=gdix_tsa_avr
+
