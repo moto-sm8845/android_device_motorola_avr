@@ -1,0 +1,10 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Goodix fingerprint device
+/dev/goodix_fp            0660   system     system
+
+# JIIOV fingerprint device
+/dev/jiiov_fp             0660   system     system

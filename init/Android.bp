@@ -9,3 +9,17 @@ prebuilt_etc {
     sub_dir: "init/hw",
     vendor: true,
 }
+
+prebuilt_etc {
+    name: "ueventd.avr.rc",
+    filename: "ueventd.rc",
+    src: "ueventd.rc",
+    device_specific: true,
+}
+
+prebuilt_etc {
+    name: "init.recovery.avr.rc",
+    src: "init.recovery.avr.rc",
+    sub_dir: "init",
+    recovery: true,
+}
