@@ -1,0 +1,9 @@
+hal_client_domain(hal_fingerprint_default, hal_motorola_display_panel)
+
+allow hal_fingerprint_default mnt_vendor_file:dir search;
+allow hal_fingerprint_default vendor_persist_fps_file:dir create_dir_perms;
+allow hal_fingerprint_default vendor_persist_fps_file:file create_file_perms;
+
+r_dir_file(hal_fingerprint_default, sysfs_leds)
+
+allow hal_fingerprint_default vendor_fpsensor_socket:sock_file rw_file_perms;
