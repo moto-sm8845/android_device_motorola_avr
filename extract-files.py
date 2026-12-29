@@ -75,6 +75,10 @@ blob_fixups: blob_fixups_user_type = {
     # ro.vendor.touch.tsa_name. Rename the soname to match.
     'vendor/lib64/libgdix_tsa_avr.so': blob_fixup()
         .fix_soname(),
+    # Stock blob ships with DT_SONAME libQnnHtpV81CalculatorStub.so instead of
+    # its own filename, failing Soong check_elf_file.
+    'vendor/lib64/libSnpeHtpV81CalculatorStub.so': blob_fixup()
+        .fix_soname(),
     # Stock camera blobs were built against Android 16's libtinyxml2
     # (sizeof(XMLDocument) == 776); Android 17's libtinyxml2 11.0 grew
     # XMLDocument to 880 bytes and overflows their heap/stack allocations.
