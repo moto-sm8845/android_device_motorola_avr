@@ -29,14 +29,6 @@ BOARD_VENDOR_KERNEL_MODULES_LOAD := $(filter-out qca_cld3_peach_v2.ko qbt_handle
     goodix_fod_mmi.ko \
     anc_fps_mmi.ko
 
-# DTB / DTBO
-# The canoe_perf kernel build carries the avr and vantage device trees both, so
-# limit the images this device packs to avr's own: sm8845-common's *base
-# wildcard would also merge alor-vantage-base.dtb into the boot image, and the
-# default * dtbo wildcard would add vantage's overlays to the dtbo image.
-TARGET_MERGE_DTBS_WILDCARD := *avr*base
-TARGET_MERGE_DTBOS_WILDCARD := alor-avr*
-
 # Partitions
 # The boot, dtbo, init_boot, recovery and vendor_boot sizes come from
 # sm8845-common and match the device's GPT. The super partition is 20 GiB on
