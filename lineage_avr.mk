@@ -22,6 +22,6 @@ PRODUCT_MODEL := motorola edge 70 max
 PRODUCT_GMS_CLIENTID_BASE := android-motorola
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="avr_g-user 17 A171WWH.15-43 0d84a8-df80dd release-keys" \
-    BuildFingerprint=motorola/avr_g/avr:17/A171WWH.15-43/0d84a8-df80dd:user/release-keys \
+    BuildDesc="avr_g-user 17 A171WWH.15-55 dfb96b-83fbb release-keys" \
+    BuildFingerprint=motorola/avr_g/avr:17/A171WWH.15-55/dfb96b-83fbb:user/release-keys \
     DeviceProduct=avr_g

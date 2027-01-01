@@ -1,5 +1,5 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from avr (17 A171WWM-ST7 0d84a8).
+## are from avr (17 A171WWH.15-55 dfb96b-83fbb).
 ## variant: RETEU (XT2611-3)
 
 # ACDB Data
@@ -399,6 +399,7 @@ vendor/lib64/panel_als_comp_filter_avr.so
 vendor/etc/sensors/als_comp_config.xml
 vendor/etc/sensors/als_comp_tf_avr_small_dc0.config
 vendor/etc/sensors/als_comp_tf_avr_small_dc1.config
+vendor/etc/sensors/config/chre_dynamic_sensors.json
 vendor/etc/sensors/config/glsx.json
 vendor/etc/sensors/config/icm4x6xx_0.json
 vendor/etc/sensors/config/json.lst
